@@ -63,3 +63,17 @@ class RootRecordComponent(ServiceComponent):
         _, _ = identity, kwargs
         if draft is not None and record is not None:
             self._set_ccmm_xml(record, draft)
+
+    def update_draft(
+        self, identity: Identity, data: dict | None = None, record: Record | None = None, **kwargs: Any
+    ) -> None:
+        """Keep the source xml sent with a draft update."""
+        _, _ = identity, kwargs
+        if record is not None:
+            self._set_ccmm_xml(data, record)
+
+    def update(self, identity: Identity, data: dict | None = None, record: Record | None = None, **kwargs: Any) -> None:
+        """Keep the source xml sent with a record update."""
+        _, _ = identity, kwargs
+        if record is not None:
+            self._set_ccmm_xml(data, record)
