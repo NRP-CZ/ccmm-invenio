@@ -10,12 +10,12 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
-    "oarepo-model>=7.0.0,<8.0.0",
+    "oarepo>=15.0.0b10.dev0,<16",
+    "oarepo-model>=8.0.0a1,<9.0.0",
     # 9.1.1: RDMSubject is a subjects vocabulary (the subjects relation; before, only {"id"} was stored)
-    "oarepo-rdm>=10.0.0,<11.0.0",
+    "oarepo-rdm>=11.0.0a1,<12.0.0",
     # imported directly; 7.5.0: InternalRelation, which oarepo-model 6 imports but declares only >=7.0.0
-    "oarepo-runtime>=8.0.0,<9.0.0",
+    "oarepo-runtime>=9.0.0a1,<10.0.0",
     "langdetect>=1.0.9",
     "idutils",
     "pycountry",
@@ -23,10 +23,10 @@ dependencies = [
     "pyproj>=3.8.0",
     "shapely>=2.1.2",
     "xmlschema>=4.2.0,<5.0.0",
-    "oarepo-related-resources>=7.0.0,<8.0.0",
+    "oarepo-related-resources>=8.0.0a,<9.0.0",
 
     # invenio dependencies
-    "invenio-rdm-records>=32.0.1,<33.0.0",
+    "invenio-rdm-records>=38.0.0,<39.0.0",
 ]
 
 [project.urls]
@@ -45,11 +45,8 @@ compile-vocabularies = [
     "tqdm",
 ]
 
-oarepo14= [
-    "oarepo>=14.0.0,<15.0.0",
-]
-
 tests = [
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
     "pytest-invenio>=4.0.0,<5.0.0",
 ]
 

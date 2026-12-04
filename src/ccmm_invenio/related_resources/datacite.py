@@ -28,7 +28,7 @@ from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.schemas.metadata import (
     record_identifiers_schemes,
     record_personorg_schemes,
-    record_related_identifiers_schemes,  # ty: ignore[missing-module-member]
+    record_related_identifiers_schemes,
 )
 from invenio_records_resources.proxies import current_service_registry
 from marshmallow import ValidationError, validate
