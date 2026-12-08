@@ -582,17 +582,13 @@
     relation: exactMatch
 - id: other
   title:
-    cs: jiná role
-    en: other
+    en: Other
   description:
     en: indicates that A is related to B and the relationship does not fit into an
       existing category
   props:
     datacite: Other
   mappings:
-  - identifier: https://vocabs.ccmm.cz/registry/codelist/RelationType/Other
-    scheme: https://vocabs.ccmm.cz/registry/codelist/RelationType/
-    relation: exactMatch
   - identifier: https://w3id.org/tib/datacite/vocab/relationType/Other
     scheme: https://w3id.org/tib/datacite/vocab/relationType/
     relation: exactMatch
