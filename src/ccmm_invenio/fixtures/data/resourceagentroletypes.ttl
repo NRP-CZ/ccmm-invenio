@@ -40,6 +40,10 @@ props:alpha_2 a rdf:Property ;
     rdfs:label "ISO 639-1 code"@en ;
     rdfs:comment "Two-letter ISO 639-1 code of a language, when it has one."@en .
 
+props:classification_code a rdf:Property ;
+    rdfs:label "classification code"@en ;
+    rdfs:comment "Code of a subject in its classification scheme (e.g. the FORD code 10101 or the INSPIRE theme code EF)."@en .
+
 props:csl a rdf:Property ;
     rdfs:label "csl"@en ;
     rdfs:comment "Citation Style Language (CSL) type of a resource type."@en .
@@ -101,9 +105,7 @@ tags: a rdf:Property ;
     rdfs:comment "Links a vocabulary concept to its tag values (e.g. the scope and type of a language); internal use."@en .
 
 nma-roles:contactperson a skos:Concept ;
-    skos:definition """Osoba se znalostí možností přístupu ke zdroji a jeho případná omezení, může řešit problémy související s dostupností zdroje. \r
-Může být také „kontaktní osobou“ v organizaci, která určuje přístup ke zdroji, pokud se tato organizace liší od vydavatele, distributora a správce dat."""@cs,
-        """Person with knowledge of how to access, troubleshoot, or otherwise field issues related to the resource.\r
+    skos:definition """Person with knowledge of how to access, troubleshoot, or otherwise field issues related to the resource.
 May also be the “Point of Contact” in an organisation that controls access to the resource, if that organisation is different from the Publisher, Distributor, and Data Manager."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:ContactPerson,
         datacite-contributortype:ContactPerson ;
@@ -117,29 +119,27 @@ May also be the “Point of Contact” in an organisation that controls access t
     props:openaire "ContactPerson" .
 
 nma-roles:contributor a skos:Concept ;
-    skos:definition "Instituce nebo osoba, která přispěla k vytvoření, kompletaci, správě, distribuci datasetu nebo se podílela na vzniku zdroje jiným způsobem. Chcete-li uvést více přispěvatelů, uveďte tuto roli opakovaně."@cs,
-        "The institution or person responsible for collecting, managing, distributing, or otherwise contributing to the development of the resource. To supply multiple contributors, repeat this property."@en ;
+    skos:definition "The institution or person responsible for collecting, managing, distributing, or otherwise contributing to the development of the resource. To supply multiple contributors, repeat this property."@en ;
     skos:exactMatch ccmm-agentrole:Contributor ;
     skos:inScheme nma-roles: ;
     skos:notation "contributor"^^nma-vocabularies:invenioid ;
     skos:prefLabel "Přispěvatel"@cs,
         "Contributor"@en ;
-    skos:topConceptOf nma-roles: .
+    skos:topConceptOf nma-roles: ;
+    props:datacite "Other" .
 
 nma-roles:creator a skos:Concept ;
-    skos:definition "Hlavní tvůrci (výzkumníci) zapojení do tvorby dat nebo autoři publikace, v pořadí podle priority. U přístrojů se jedná o výrobce nebo vývojáře přístroje. Chcete-li uvést více tvůrců, uveďte tuto roli opakovaně."@cs,
-        "The main researchers involved in producing the data, or the authors of the publication, in priority order. For instruments this is the manufacturer or developer of the instrument. To supply multiple creators, repeat this property."@en ;
+    skos:definition "The main researchers involved in producing the data, or the authors of the publication, in priority order. For instruments this is the manufacturer or developer of the instrument. To supply multiple creators, repeat this property."@en ;
     skos:exactMatch ccmm-agentrole:Creator ;
     skos:inScheme nma-roles: ;
     skos:notation "creator"^^nma-vocabularies:invenioid ;
     skos:prefLabel "Autor"@cs,
         "Creator"@en ;
-    skos:topConceptOf nma-roles: .
+    skos:topConceptOf nma-roles: ;
+    props:datacite "Other" .
 
 nma-roles:datacollector a skos:Concept ;
-    skos:definition """Osoba/instituce odpovědná za vyhledávání nebo shromažďování dat podle pokynů autora/autorek nebo hlavního řešitele. \r
-Lze také použít pro autory průzkumu, tazatele, pozorovatele událostí nebo podmínek nebo osob odpovědných za monitorování klíčových dat z přístrojů."""@cs,
-        """Person/institution responsible for finding or gathering/collecting data under the guidelines of the author(s) or Principal Investigator (PI).\r
+    skos:definition """Person/institution responsible for finding or gathering/collecting data under the guidelines of the author(s) or Principal Investigator (PI).
 May also be used when crediting survey conductors, interviewers, event or condition observers, or persons responsible for monitoring key instrument data."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:DataCollector,
         datacite-contributortype:DataCollector ;
@@ -153,10 +153,9 @@ May also be used when crediting survey conductors, interviewers, event or condit
     props:openaire "DataCollector" .
 
 nma-roles:datacurator a skos:Concept ;
-    skos:definition """Osoba pověřená kontrolou, obohacením, čištěním nebo standardizací metadat a souvisejících dat odeslaných k uložení, použití a archivaci v datovém centru nebo repozitáři. \r
-Zatímco správce dat se zabývá digitální údržbou, role kurátora dat zahrnuje zajištění kvality zaměřené na obsah a metadata. Mezi odpovědnosti kurátora dat patří: kontrola úplnosti odeslaného datasetu oproti obsahu datasetu popsaného odesílatelem; zajištění a kontrola metadatového popisu podle pravidel příslušného schématu či systému; přidávání nebo ověřování specializovaných metadat za účelem zvýšení hodnoty a zajištění přístupu napříč obory; a určení, jak by se metadata mohla mapovat na vyhledávače, databázové produkty atd. Do této kategorie spadají i správci repozitářů a také datoví knihovníci v roli kurátora daného repozitáře."""@cs,
-        """Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and the associated data submitted for storage, use, and maintenance within a data centre or repository.\r
-While the DataManager is concerned with digital maintenance, the DataCurator’s role encompasses quality assurance focused on content and metadata. DataCurator responsibilities include: checking completeness of the submitted dataset against the content as described by the submitter; verifying standard metadata according to the applicable system or schema; adding or verifying specialized metadata to add value and ensure access across disciplines; and determining how the metadata might map to search engines, database products, and automated feeds.\r
+    skos:definition """Person tasked with reviewing, enhancing, cleaning, or standardizing metadata and the associated data submitted for storage, use, and maintenance within a data centre or repository.
+While the DataManager is concerned with digital maintenance, the DataCurator’s role encompasses quality assurance focused on content and metadata. DataCurator responsibilities include: checking completeness of the submitted dataset against the content as described by the submitter; verifying standard metadata according to the applicable system or schema; adding or verifying specialized metadata to add value and ensure access across disciplines; and determining how the metadata might map to search engines, database products, and automated feeds.
+
 Repository managers as well as data librarians working in the repository fall within this category."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:DataCurator,
         datacite-contributortype:DataCurator ;
@@ -170,15 +169,13 @@ Repository managers as well as data librarians working in the repository fall wi
     props:openaire "DataCurator" .
 
 nma-roles:datamanager a skos:Concept ;
-    skos:definition """Osoba (nebo organizace s týmem správců dat, například datové centrum) odpovědná za údržbu hotového zdroje. \r
-Osoba nebo organizace v této roli zajišťuje, že zdroj je pravidelně „aktualizován“ z hlediska softwarové/hardwarové podpory, je zajištěna jeho dostupnost nebo ochrana před neoprávněným přístupem, uložení v souladu s oborovými standardy a že je se zdrojem nakládáno v souladu s platnými požadavky na správu záznamů."""@cs,
-        """Person (or organisation with a staff of data managers, such as a data centre) responsible for maintaining the finished resource.\r
+    skos:definition """Person (or organisation with a staff of data managers, such as a data centre) responsible for maintaining the finished resource.
 The work done by this person or organisation ensures that the resource is periodically “refreshed” in terms of software/hardware support, is kept available or is protected from unauthorized access, is stored in accordance with industry standards, and is handled in accordance with the records management requirements applicable to it."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:DataManager,
         datacite-contributortype:DataManager ;
     skos:inScheme nma-roles: ;
     skos:notation "datamanager"^^nma-vocabularies:invenioid ;
-    skos:prefLabel "Správce dat"@cs,
+    skos:prefLabel "Manažer dat"@cs,
         "Data Manager"@en ;
     skos:topConceptOf nma-roles: ;
     props:datacite "DataManager" ;
@@ -186,9 +183,7 @@ The work done by this person or organisation ensures that the resource is period
     props:openaire "DataManager" .
 
 nma-roles:distributor a skos:Concept ;
-    skos:definition """Instituce pověřená generováním/šířením kopií zdroje v elektronické nebo tištěné podobě. \r
-Pokud jsou díla uložená ve více než jednom archivu/repozitáři, je možné jako distributora uvést oba archivy/repozitáře."""@cs,
-        """Institution tasked with responsibility to generate/disseminate copies of the resource in either electronic or print form.\r
+    skos:definition """Institution tasked with responsibility to generate/disseminate copies of the resource in either electronic or print form.
 Works stored in more than one archive/repository may credit each as a distributor."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Distributor,
         datacite-contributortype:Distributor ;
@@ -202,9 +197,7 @@ Works stored in more than one archive/repository may credit each as a distributo
     props:openaire "Distributor" .
 
 nma-roles:editor a skos:Concept ;
-    skos:definition """Osoba, která dohlíží na detaily týkající se publikačního formátu zdroje. \r
-Poznámka: Pokud má být editor uveden místo více tvůrců, může být uveden i jako tvůrce s připojeným „(Ed.)“ za jménem."""@cs,
-        """A person who oversees the details related to the publication format of the resource.\r
+    skos:definition """A person who oversees the details related to the publication format of the resource.
 Note: if the Editor is to be credited in place of multiple creators, the Editor’s name may be supplied as Creator, with “(Ed.)” appended to the name."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Editor,
         datacite-contributortype:Editor ;
@@ -218,9 +211,7 @@ Note: if the Editor is to be credited in place of multiple creators, the Editor�
     props:openaire "Editor" .
 
 nma-roles:hostinginstitution a skos:Concept ;
-    skos:definition """Obvykle se jedná o organizaci, která umožňuje zpřístupnění zdroje na internetu prostřednictvím poskytování hardwarové/softwarové/provozní podpory. \r
-Tato role obvykle připadá univerzitě, výzkumnému centru nebo organizaci, která datové úložiště provozuje."""@cs,
-        """Typically, the organisation allowing the resource to be available on the internet through the provision of its hardware/software/operating support.\r
+    skos:definition """Typically, the organisation allowing the resource to be available on the internet through the provision of its hardware/software/operating support.
 This role normally falls on the University, research center or organization where the data center/data repository belongs."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:HostingInstitution,
         datacite-contributortype:HostingInstitution ;
@@ -234,9 +225,7 @@ This role normally falls on the University, research center or organization wher
     props:openaire "HostingInstitution" .
 
 nma-roles:other a skos:Concept ;
-    skos:definition """Jakákoli osoba nebo instituce, která významně přispívá k vývoji a/nebo údržbě zdroje, ale jejíž příspěvek není dostatečně popsán žádnou z ostatních hodnot ve slovníku AgentRole. \r
-Může se jednat o fotografa, umělce nebo spisovatele, jehož počin pomohl zdroj zveřejnit (na rozdíl od jeho vytvoření), recenzenta zdroje, někoho, kdo poskytuje autorovi administrativní služby (například ukládání aktualizací do online repozitáře, analýza používání atd.) nebo jednu z mnoha dalších rolí."""@cs,
-        """Any person or institution making a significant contribution to the development and/or maintenance of the resource, but whose contribution is not adequately described by any of the other values for contributorType.\r
+    skos:definition """ Any person or institution making a significant contribution to the development and/or maintenance of the resource, but whose contribution is not adequately described by any of the other values for contributorType.
 Could be a photographer, artist, or writer whose contribution helped to publicize the resource (as opposed to creating it), a reviewer of the resource, someone providing administrative services to the author (such as depositing updates into an online repository, analysing usage, etc.), or one of many other roles."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Other,
         datacite-contributortype:Other ;
@@ -250,8 +239,7 @@ Could be a photographer, artist, or writer whose contribution helped to publiciz
     props:openaire "Other" .
 
 nma-roles:producer a skos:Concept ;
-    skos:definition "Obvykle osoba nebo organizace zodpovědná za umělecké zpracování a formu mediálního produktu. V datovém průmyslu se může jednat o společnost „produkující“ DVD pro budoucí šíření distributorem."@cs,
-        """Typically, a person or organisation responsible for the artistry and form of a media product.\r
+    skos:definition """Typically, a person or organisation responsible for the artistry and form of a media product.
 In the data industry, this may be a company “producing” DVDs that package data for future dissemination by a distributor."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Producer,
         datacite-contributortype:Producer ;
@@ -265,9 +253,7 @@ In the data industry, this may be a company “producing” DVDs that package da
     props:openaire "Producer" .
 
 nma-roles:projectleader a skos:Concept ;
-    skos:definition """Osoba, která je oficiálně vedoucím projektového týmu nebo dílčího projektového týmu a podílí se na práci nezbytné pro vývoj zdroje.  \r
-Vedoucí projektu zůstává úzce zapojen do práce po celou dobu existence daného projektového týmu."""@cs,
-        """Person officially designated as head of project team or sub- project team instrumental in the work necessary to development of the resource.\r
+    skos:definition """Person officially designated as head of project team or sub- project team instrumental in the work necessary to development of the resource.
 The Project Leader is not “removed” from the work that resulted in the resource; he or she remains intimately involved throughout the life of the particular project team."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:ProjectLeader,
         datacite-contributortype:ProjectLeader ;
@@ -281,9 +267,7 @@ The Project Leader is not “removed” from the work that resulted in the resou
     props:openaire "ProjectLeader" .
 
 nma-roles:projectmanager a skos:Concept ;
-    skos:definition """Osoba, která je oficiálně manažerem projektu. Projekt se může skládat z jednoho nebo více projektových týmů a podtýmů. \r
-Manažer projektu má obvykle více administrativní odpovědnosti než skutečné pracovní účasti."""@cs,
-        """Person officially designated as manager of a project. Project may consist of one or many project teams and sub-teams.\r
+    skos:definition """Person officially designated as manager of a project. Project may consist of one or many project teams and sub-teams.
 The manager of a project normally has more administrative responsibility than actual work involvement."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:ProjectManager,
         datacite-contributortype:ProjectManager ;
@@ -297,9 +281,7 @@ The manager of a project normally has more administrative responsibility than ac
     props:openaire "ProjectManager" .
 
 nma-roles:projectmember a skos:Concept ;
-    skos:definition """Člen určitého projektu/projektového týmu. \r
-Tento slovník neupřesňuje míru zapojení dané osoby."""@cs,
-        """Person on the membership list of a designated project/project team.\r
+    skos:definition """Person on the membership list of a designated project/project team.
 This vocabulary may or may not indicate the quality, quantity, or substance of the person’s involvement."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:ProjectMember,
         datacite-contributortype:ProjectMember ;
@@ -313,19 +295,17 @@ This vocabulary may or may not indicate the quality, quantity, or substance of t
     props:openaire "ProjectMember" .
 
 nma-roles:publisher a skos:Concept ;
-    skos:definition "Název subjektu, který zdroj uchovává, archivuje, publikuje, distribuuje, zveřejňuje, vydává nebo produkuje. Tento popisný údaj slouží následně k citování a žádosti o DOI, proto je třeba zvážit určení této role."@cs,
-        "The name of the entity that holds, archives, publishes, prints, distributes, releases, issues, or produces the resource. This property will be used to formulate the citation, so consider the prominence of the role."@en ;
+    skos:definition "The name of the entity that holds, archives, publishes, prints, distributes, releases, issues, or produces the resource. This property will be used to formulate the citation, so consider the prominence of the role."@en ;
     skos:exactMatch ccmm-agentrole:Publisher ;
     skos:inScheme nma-roles: ;
     skos:notation "publisher"^^nma-vocabularies:invenioid ;
     skos:prefLabel "Vydavatel"@cs,
         "Publisher"@en ;
-    skos:topConceptOf nma-roles: .
+    skos:topConceptOf nma-roles: ;
+    props:datacite "Other" .
 
 nma-roles:registrationagency a skos:Concept ;
-    skos:definition """Instituce/organizace oficiálně pověřená registračním orgánem k vyřizování specifických úkolů v rámci definované oblasti odpovědnosti. \r
-DataCite je jednou z registračních agentur Mezinárodní nadace DOI (IDF). Jedním z úkolů DataCite je přiřazovat prefixy DOI agentům (konsorciím či jednotlivým provozovatelům služeb), kteří poté přiřazují identifikátory DOI uživatelům, poskytují metadata zpět do registru DataCite atd."""@cs,
-        """Institution/organisation officially appointed by a Registration Authority to handle specific tasks within a defined area of responsibility.\r
+    skos:definition """Institution/organisation officially appointed by a Registration Authority to handle specific tasks within a defined area of responsibility.
 DataCite is a Registration Agency for the International DOI Foundation (IDF). One of DataCite’s tasks is to assign DOI prefixes to the allocating agents who then assign the full, specific character string to data clients, provide metadata back to the DataCite registry, etc."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:RegistrationAgency,
         datacite-contributortype:RegistrationAgency ;
@@ -339,8 +319,7 @@ DataCite is a Registration Agency for the International DOI Foundation (IDF). On
     props:openaire "RegistrationAgency" .
 
 nma-roles:registrationauthority a skos:Concept ;
-    skos:definition "Normalizační orgán, od kterého registrační agentury získávají oficiální uznání a pokyny. IDF slouží jako registrační orgán pro Mezinárodní organizaci pro normalizaci (ISO) v oblasti digitálních identifikátorů objektů."@cs,
-        """A standards-setting body from which Registration Agencies obtain official recognition and guidance.\r
+    skos:definition """A standards-setting body from which Registration Agencies obtain official recognition and guidance.
 The IDF serves as the Registration Authority for the International Standards Organisation (ISO) in the area/domain of Digital Object Identifiers."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:RegistrationAuthority,
         datacite-contributortype:RegistrationAuthority ;
@@ -354,9 +333,7 @@ The IDF serves as the Registration Authority for the International Standards Org
     props:openaire "RegistrationAuthority" .
 
 nma-roles:relatedperson a skos:Concept ;
-    skos:definition """Osoba bez konkrétně definované role při tvorbě datasetu, ale autor si přeje tuto osobu uvést. \r
-Poznámky k použití: Tato osoba může být autorův intelektuální mentor, osoba poskytující intelektuální vedení v daném oboru atd."""@cs,
-        """A person without a specifically defined role in the development of the resource, but who is someone the author wishes to recognize.\r
+    skos:definition """A person without a specifically defined role in the development of the resource, but who is someone the author wishes to recognize.
 Usage Notes: This person could be an author’s intellectual mentor, a person providing intellectual leadership in the discipline or subject domain, etc."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:RelatedPerson,
         datacite-contributortype:RelatedPerson ;
@@ -370,9 +347,7 @@ Usage Notes: This person could be an author’s intellectual mentor, a person pr
     props:openaire "RelatedPerson" .
 
 nma-roles:researcher a skos:Concept ;
-    skos:definition """Osoba podílející se na analýze dat nebo na výsledích experimentu či studie. Může označovat i stážistu nebo asistenta jednoho z autorů, který sice pomáhal s výzkumem, ale nebyl natolik „klíčový“, aby byl uveden jako autor. \r
-Mělo by se jednat o osobu, nikoli o instituci. Upozorňujeme, že osoba podílející se na shromažďování dat by spadala pod typ přispěvatele „Sběratel dat“. Výzkumník může například najít další data online a porovnat je s daty shromážděnými pro experiment nebo studii."""@cs,
-        """A person involved in analysing data or the results of an experiment or formal study. May indicate an intern or assistant to one of the authors who helped with research but who was not so “key” as to be listed as an author.\r
+    skos:definition """A person involved in analysing data or the results of an experiment or formal study. May indicate an intern or assistant to one of the authors who helped with research but who was not so “key” as to be listed as an author.
 Should be a person, not an institution. Note that a person involved in the gathering of data would fall under the contributorType “DataCollector.” The researcher may find additional data online and correlate it to the data collected for the experiment or study, for example."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Researcher,
         datacite-contributortype:Researcher ;
@@ -386,9 +361,7 @@ Should be a person, not an institution. Note that a person involved in the gathe
     props:openaire "Researcher" .
 
 nma-roles:researchgroup a skos:Concept ;
-    skos:definition """Obvykle se vztahuje na skupinu jednotlivců, pracující v určité laboratoři, oddělení nebo divizi, která má specificky definované zaměření činnosti. \r
-Může fungovat v užším rozsahu; může, ale nemusí mít menší administrativní odpovědnost než projektový tým."""@cs,
-        """Typically refers to a group of individuals with a lab, department, or division that has a specifically defined focus of activity.\r
+    skos:definition """Typically refers to a group of individuals with a lab, department, or division that has a specifically defined focus of activity.
 May operate at a narrower level of scope; may or may not hold less administrative responsibility than a project team."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:ResearchGroup,
         datacite-contributortype:ResearchGroup ;
@@ -402,8 +375,7 @@ May operate at a narrower level of scope; may or may not hold less administrativ
     props:openaire "ResearchGroup" .
 
 nma-roles:rightsholder a skos:Concept ;
-    skos:definition "Osoba nebo instituce, která vlastní nebo spravuje majetková práva, včetně práv duševního vlastnictví k danému zdroji."@cs,
-        "Person or institution owning or managing property rights, including intellectual property rights over the resource."@en ;
+    skos:definition "Person or institution owning or managing property rights, including intellectual property rights over the resource."@en ;
     skos:exactMatch ccmm-agentrole-contributor:RightsHolder,
         datacite-contributortype:RightsHolder ;
     skos:inScheme nma-roles: ;
@@ -416,9 +388,7 @@ nma-roles:rightsholder a skos:Concept ;
     props:openaire "RightsHolder" .
 
 nma-roles:sponsor a skos:Concept ;
-    skos:definition """Osoba nebo organizace, která poskytla smlouvu na dotaci nebo pod jejíž záštitou byl zdroj vytvořen, sestaven či vyvinut atd. \r
-Zahrnuje organizace, které poskytují věcnou podporu prostřednictvím darů, poskytnutí personálu, zařízení či přístrojů nezbytných pro vývoj zdroje atd."""@cs,
-        """Person or organisation that issued a contract or under the auspices of which a work has been written, printed, published, developed, etc.\r
+    skos:definition """Person or organisation that issued a contract or under the auspices of which a work has been written, printed, published, developed, etc.
 Includes organisations that provide in-kind support, through donation, provision of people or a facility or instrumentation necessary for the development of the resource, etc."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Sponsor,
         datacite-contributortype:Sponsor ;
@@ -432,8 +402,7 @@ Includes organisations that provide in-kind support, through donation, provision
     props:openaire "Sponsor" .
 
 nma-roles:supervisor a skos:Concept ;
-    skos:definition "Určený supervizor nad jednou nebo více skupinami/týmy pracujícími na tvorbě zdroje nebo nad jedním či více kroky vývojového procesu."@cs,
-        "Designated administrator over one or more groups/teams working to produce a resource, or over one or more steps of a development process."@en ;
+    skos:definition "Designated administrator over one or more groups/teams working to produce a resource, or over one or more steps of a development process."@en ;
     skos:exactMatch ccmm-agentrole-contributor:Supervisor,
         datacite-contributortype:Supervisor ;
     skos:inScheme nma-roles: ;
@@ -446,9 +415,7 @@ nma-roles:supervisor a skos:Concept ;
     props:openaire "Supervisor" .
 
 nma-roles:translator a skos:Concept ;
-    skos:definition """Osoba, organizace nebo systém zodpovědný za převod obsahu zdroje z jednoho jazyka do jiného, ​​přičemž zachovává jeho význam a zamýšlené sdělení. \r
-Tento typ přispěvatele by měl být použit pro metadata DOI pro zdroj, který byl přeložen z jiného zdroje."""@cs,
-        """A person, organization, or automated system responsible for converting the content of a resource from one language into another, preserving its meaning and intended message.\r
+    skos:definition """A person, organization, or automated system responsible for converting the content of a resource from one language into another, preserving its meaning and intended message.
 This contributor type should be applied to DOI metadata for a resource which has been translated from another resource."""@en ;
     skos:exactMatch ccmm-agentrole-contributor:Translator,
         datacite-contributortype:Translator ;
@@ -461,8 +428,7 @@ This contributor type should be applied to DOI metadata for a resource which has
     props:marc "trl" .
 
 nma-roles:workpackageleader a skos:Concept ;
-    skos:definition "Pracovní balíček je uznaný datový produkt, jehož celý obsah nemusí být zahrnut v publikaci. Balíček může však zahrnovat například poznámky, vyřazené dokumenty apod. Vedoucí pracovního balíčku je odpovědný za zajištění úplnosti obsahu, verzování a dostupnost pracovního balíčku během vývoje daného zdroje."@cs,
-        " A Work Package is a recognized data product, not all of which is included in publication. The package, instead, may include notes, discarded documents, etc. The Work Package Leader is responsible for ensuring the comprehensive contents, versioning, and availability of the Work Package during the development of the resource."@en ;
+    skos:definition " A Work Package is a recognized data product, not all of which is included in publication. The package, instead, may include notes, discarded documents, etc. The Work Package Leader is responsible for ensuring the comprehensive contents, versioning, and availability of the Work Package during the development of the resource."@en ;
     skos:exactMatch ccmm-agentrole-contributor:WorkPackageLeader,
         datacite-contributortype:WorkPackageLeader ;
     skos:inScheme nma-roles: ;
