@@ -8,25 +8,141 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-05 16:20+0100\n"
+"POT-Creation-Date: 2026-12-08 16:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: /home/martin/Projects/CESNET/NRP-CZ/ccmm-invenio/src/ccmm_invenio/models/__init__.py:99
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/models/__init__.py:97
 msgid "CCMM export"
 msgstr ""
 
-#: /home/martin/Projects/CESNET/NRP-CZ/ccmm-invenio/src/ccmm_invenio/models/__init__.py:124
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/models/__init__.py:122
 msgid "CCMM import"
 msgstr ""
 
-#: /home/martin/Projects/CESNET/NRP-CZ/ccmm-invenio/src/ccmm_invenio/models/__init__.py:126
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/models/__init__.py:124
 msgid "CCMM XML import."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/models/__init__.py:130
+msgid "DataCite JSON import"
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/models/__init__.py:132
+msgid "DataCite JSON import (the attributes object of the DataCite REST API)."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/crossref.py:91
+#, python-format
+msgid "Invalid publication date-parts format: %s."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:140
+#, python-format
+msgid ""
+"The description type '%(type)s' could not be mapped, so the description was "
+"omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:151
+#, python-format
+msgid ""
+"The language '%(type)s' could not be mapped, so the description was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:173
+#, python-format
+msgid "The abstract '%(description)s' is not a text, so it was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:199
+#, python-format
+msgid ""
+"The related identifier '%(identifier)s' is not valid, so it was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:208
+#, python-format
+msgid ""
+"The relation type '%(type)s' could not be mapped, so the related identifier "
+"was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:245
+#, python-format
+msgid "The date '%(date)s' is not valid, so it was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:253
+#, python-format
+msgid "The date type '%(type)s' could not be mapped, so the date was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:323
+#, python-format
+msgid ""
+"The funder with the identifier '%(identifier)s' could not be mapped, so the "
+"funding reference was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:331
+msgid "A funding reference without a funder name or identifier was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:355
+#, python-format
+msgid ""
+"The award URI '%(uri)s' was omitted, as RDM needs the award number or title."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:363
+#, python-format
+msgid "The award URI '%(uri)s' is not valid, so it was omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:427
+#, python-format
+msgid ""
+"The title '%(type)s' could not be mapped, so the additional title was "
+"omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:487
+#, python-format
+msgid ""
+"The provided resource type %s could not be parsed. The default value %s has "
+"been applied."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:512
+#, python-format
+msgid ""
+"The identifier '%(identifier)s' is not a valid %(scheme)s, so it was "
+"omitted."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/datacite.py:593
+#, python-format
+msgid "Missing %ss name: %s."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/handle.py:122
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/handle.py:129
+#, python-format
+msgid "Invalid publication date format: %(date)s."
+msgstr ""
+
+#: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/handle.py:133
+#, python-format
+msgid "Publication date format did not pass validation; format: %(date)s."
+msgstr ""
+
+msgid "Geographic locations"
 msgstr ""
 
 msgid "Alternative identifiers"
@@ -48,9 +164,6 @@ msgid "My communities"
 msgstr ""
 
 msgid "All"
-msgstr ""
-
-msgid "Upload files"
 msgstr ""
 
 msgid "Funding"
@@ -154,15 +267,6 @@ msgid "Location search failed!"
 msgstr ""
 
 msgid "Reverse geocoding failed!"
-msgstr ""
-
-msgid "Place"
-msgstr ""
-
-msgid "No valid locations were found!"
-msgstr ""
-
-msgid "No locations were found!"
 msgstr ""
 
 msgid ""
@@ -291,4 +395,13 @@ msgid "Save"
 msgstr ""
 
 msgid "and"
+msgstr ""
+
+msgid "Place"
+msgstr ""
+
+msgid "No valid locations were found!"
+msgstr ""
+
+msgid "No locations were found!"
 msgstr ""
