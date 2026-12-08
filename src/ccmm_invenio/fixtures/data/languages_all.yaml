@@ -4371,6 +4371,9 @@
     XML_LNG: apc
     xml_lang: apc
   mappings:
+  - identifier: http://publications.europa.eu/resource/authority/language/AJP
+    scheme: http://publications.europa.eu/resource/authority/language/
+    relation: narrowMatch
   - identifier: http://publications.europa.eu/resource/authority/language/APC
     scheme: http://publications.europa.eu/resource/authority/language/
     relation: exactMatch

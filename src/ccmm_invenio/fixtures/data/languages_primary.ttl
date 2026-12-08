@@ -177,6 +177,19 @@ nma-languages:AMH a skos:Concept ;
     tags: "individual",
         "living" .
 
+nma-languages:APC a skos:Concept ;
+    skos:exactMatch europa-language:APC ;
+    skos:inScheme nma-languages: ;
+    skos:narrowMatch europa-language:AJP ;
+    skos:notation "apc"^^euvoc:ISO_639_3,
+        "apc"^^euvoc:XML_LNG,
+        "apc"^^nma-vocabularies:invenioid ;
+    skos:prefLabel "Levantine Arabic"@en ;
+    skos:topConceptOf nma-languages: ;
+    props:xml_lang "apc" ;
+    tags: "individual",
+        "living" .
+
 nma-languages:ARA a skos:Concept ;
     skos:exactMatch europa-language:ARA ;
     skos:inScheme nma-languages: ;
@@ -2836,6 +2849,7 @@ nma-languages: skos:hasTopConcept nma-languages:AAR,
         nma-languages:AFR,
         nma-languages:AKA,
         nma-languages:AMH,
+        nma-languages:APC,
         nma-languages:ARA,
         nma-languages:ARG,
         nma-languages:ASM,

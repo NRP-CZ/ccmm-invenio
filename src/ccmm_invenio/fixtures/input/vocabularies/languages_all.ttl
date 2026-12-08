@@ -1,0 +1,5 @@
+@prefix languages: <https://nma.eosc.cz/vocabularies/languages/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+languages:APC skos:narrowMatch
+    <http://publications.europa.eu/resource/authority/language/AJP> .

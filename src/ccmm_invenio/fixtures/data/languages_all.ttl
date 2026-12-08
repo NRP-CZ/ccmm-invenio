@@ -3847,6 +3847,7 @@ nma-languages:APB a skos:Concept ;
 nma-languages:APC a skos:Concept ;
     skos:exactMatch europa-language:APC ;
     skos:inScheme nma-languages: ;
+    skos:narrowMatch europa-language:AJP ;
     skos:notation "apc"^^euvoc:ISO_639_3,
         "apc"^^euvoc:XML_LNG,
         "apc"^^nma-vocabularies:invenioid ;

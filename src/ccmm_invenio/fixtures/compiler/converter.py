@@ -308,8 +308,8 @@ def vocabulary_builders() -> dict[str, Callable[[], Graph]]:
             RDMIdentifierSchemesReader(),
             IdentifiersMerger,
         ),
-        "languages_all": languages_distribution,
-        "languages_primary": PrimaryLanguagesReader(languages_distribution).read,
+        "languages_all": with_overlay("languages_all", languages_distribution),
+        "languages_primary": PrimaryLanguagesReader(with_overlay("languages_all", languages_distribution)).read,
         "licenses": merged(
             CuratedVocabularyReader(DATA_DIR / "licenses.ttl", "licenses"),
             RDMLicensesReader(),
