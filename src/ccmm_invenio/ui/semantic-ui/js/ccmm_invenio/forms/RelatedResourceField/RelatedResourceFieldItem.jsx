@@ -4,7 +4,7 @@
 import { i18next } from "@translations/ccmm_invenio";
 import React from "react";
 import { useDrag, useDrop } from "react-dnd";
-import { Button, Label, List, Ref } from "semantic-ui-react";
+import { Button, Label, List } from "semantic-ui-react";
 import { RelatedResourceModal } from "./RelatedResourceModal";
 import { RelatedResourceCitation } from "./RelatedResourceCitation";
 import PropTypes from "prop-types";
@@ -66,64 +66,59 @@ export const RelatedResourceFieldItem = ({
 
   drop(dropRef);
   return (
-    <Ref innerRef={dropRef} key={compKey}>
-      <React.Fragment>
-        <List.Item
-          className={
-            hidden
-              ? "deposit-drag-listitem hidden rel-mt-1"
-              : "deposit-drag-listitem rel-mt-1"
-          }
-        >
-          <List.Content floated="right">
-            <RelatedResourceModal
-              handleSave={handleSave}
-              compKey={compKey}
-              index={index}
-              relatedResourceUI={relatedResourceUI}
-              addLabel={addLabel}
-              editLabel={editLabel}
-              onResourceChange={(selectedResource) => {
-                replaceResource(index, selectedResource);
-              }}
-              initialResource={initialResource}
-              vocabularies={vocabularies}
-              action="edit"
-              trigger={
-                <Button size="mini" primary type="button">
-                  {i18next.t("Edit")}
-                </Button>
-              }
-            />
-            <Button
-              size="mini"
-              type="button"
-              onClick={() => removeResource(index)}
-            >
-              {i18next.t("Remove")}
-            </Button>
-          </List.Content>
-          <Ref innerRef={drag}>
-            <List.Icon name="bars" className="drag-anchor" />
-          </Ref>
-          <Ref innerRef={preview}>
-            <List.Content>
-              <List.Description>
-                <span className="related-resource">
-                  <RelatedResourceCitation resource={initialResource} />
-                  {relationTypeLabel && (
-                    <Label size="tiny" horizontal className="ml-5">
-                      {relationTypeLabel}
-                    </Label>
-                  )}
-                </span>
-              </List.Description>
-            </List.Content>
-          </Ref>
-        </List.Item>
-        <NestedErrors fieldPath={compKey} />
-      </React.Fragment>
-    </Ref>
+    <React.Fragment key={compKey}>
+      <List.Item
+        ref={dropRef}
+        className={
+          hidden
+            ? "deposit-drag-listitem hidden rel-mt-1"
+            : "deposit-drag-listitem rel-mt-1"
+        }
+      >
+        <List.Content floated="right">
+          <RelatedResourceModal
+            handleSave={handleSave}
+            compKey={compKey}
+            index={index}
+            relatedResourceUI={relatedResourceUI}
+            addLabel={addLabel}
+            editLabel={editLabel}
+            onResourceChange={(selectedResource) => {
+              replaceResource(index, selectedResource);
+            }}
+            initialResource={initialResource}
+            vocabularies={vocabularies}
+            action="edit"
+            trigger={
+              <Button size="mini" primary type="button">
+                {i18next.t("Edit")}
+              </Button>
+            }
+          />
+          <Button
+            size="mini"
+            type="button"
+            onClick={() => removeResource(index)}
+          >
+            {i18next.t("Remove")}
+          </Button>
+        </List.Content>
+        <List.Icon ref={drag} name="bars" className="drag-anchor" />
+        <List.Content ref={preview}>
+          <List.Description>
+            <span className="related-resource">
+              <RelatedResourceCitation resource={initialResource} />
+              {relationTypeLabel && (
+                <Label size="tiny" horizontal className="ml-5">
+                  {relationTypeLabel}
+                </Label>
+              )}
+            </span>
+          </List.Description>
+        </List.Content>
+      </List.Item>
+      <NestedErrors fieldPath={compKey} />
+    </React.Fragment>
   );
 };
 
