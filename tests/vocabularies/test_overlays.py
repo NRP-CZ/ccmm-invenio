@@ -17,7 +17,6 @@ from ccmm_invenio.fixtures.compiler.readers import (
     OverlayReader,
     RDMDateTypesReader,
     RDMResourceTypesReader,
-    RDMRolesReader,
     RDMTitleTypesReader,
 )
 from ccmm_invenio.fixtures.compiler.readers.rdm_fixture import (
@@ -44,11 +43,12 @@ class RDMRelationTypesReader(RDMFixtureReader):
 # the offline target vocabularies of the overlays: their RDM fixture readers
 # (or the equivalent above), which the concepts of the overlays are a subset
 # of (the vocabulary the converter builds is a superset of the fixture one)
+# The roles overlay also contains CCMM-only roles, so the RDM fixture alone
+# is not a suitable target for this offline test.
 OVERLAY_TARGETS = {
     "datetypes": RDMDateTypesReader,
     "relationtypes": RDMRelationTypesReader,
     "resourcetypes": RDMResourceTypesReader,
-    "roles": RDMRolesReader,
     "titletypes": RDMTitleTypesReader,
 }
 
@@ -67,12 +67,6 @@ def test_overlay_merges_into_its_vocabulary(overlay, target):
 
 def test_overlay_props():
     """The props of the overlays are the interoperability types."""
-    roles = RDMRolesReader("uri:does_not_matter").read()
-    MappingsMerger(OverlayReader(DATA_DIR / "roles.ttl").read(), roles).merge()
-
-    datamanager = URIRef("https://nma.eosc.cz/vocabularies/roles/datamanager")
-    assert (datamanager, PROPS_NAMESPACE["openaire"], Literal("DataManager")) in roles
-
     relationtypes = RDMRelationTypesReader("uri:does_not_matter").read()
     MappingsMerger(OverlayReader(DATA_DIR / "relationtypes.ttl").read(), relationtypes).merge()
 
