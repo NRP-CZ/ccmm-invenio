@@ -105,14 +105,13 @@ def test_load_primary_languages():
     languages = LanguageReader("uri:does_not_matter").read()
     primary = PrimaryLanguagesReader(lambda: languages).read()
 
-    # only the languages with an ISO 639-1 code survive the filter - and und (Undetermined),
-    # the language of the texts without one
+    # ISO 639-1 languages and the explicitly included und and apc survive the filter.
     primary_concepts = set(primary.subjects(RDF.type, SKOS.Concept))
     assert primary_concepts == {
         concept
         for concept in languages.subjects(RDF.type, SKOS.Concept)
         if any(notation.datatype == EUVOC_NAMESPACE.ISO_639_1 for notation in languages.objects(concept, SKOS.notation))
-    } | {make_vocabulary_namespace("languages")["UND"]}
+    } | {make_vocabulary_namespace("languages")[code] for code in ("UND", "APC")}
 
     # Czech carries its ISO 639-1 code, Alumu-Tesu does not
     ces = make_vocabulary_namespace("languages")["CES"]
