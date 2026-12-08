@@ -33,6 +33,10 @@
     en: The institution or person responsible for collecting, managing, distributing,
       or otherwise contributing to the development of the resource. To supply multiple
       contributors, repeat this property.
+  props:
+    datacite: Other
+    marc: oth
+    openaire: Other
   mappings:
   - identifier: https://vocabs.ccmm.cz/registry/codelist/AgentRole/Contributor
     scheme: https://vocabs.ccmm.cz/registry/codelist/AgentRole/
@@ -48,6 +52,10 @@
     en: The main researchers involved in producing the data, or the authors of the
       publication, in priority order. For instruments this is the manufacturer or
       developer of the instrument. To supply multiple creators, repeat this property.
+  props:
+    datacite: Other
+    marc: oth
+    openaire: Other
   mappings:
   - identifier: https://vocabs.ccmm.cz/registry/codelist/AgentRole/Creator
     scheme: https://vocabs.ccmm.cz/registry/codelist/AgentRole/
@@ -343,6 +351,10 @@
     en: The name of the entity that holds, archives, publishes, prints, distributes,
       releases, issues, or produces the resource. This property will be used to formulate
       the citation, so consider the prominence of the role.
+  props:
+    datacite: Other
+    marc: oth
+    openaire: Other
   mappings:
   - identifier: https://vocabs.ccmm.cz/registry/codelist/AgentRole/Publisher
     scheme: https://vocabs.ccmm.cz/registry/codelist/AgentRole/
