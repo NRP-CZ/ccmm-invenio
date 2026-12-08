@@ -9,6 +9,7 @@ from importlib.metadata import PackageNotFoundError, version
 
 from .idutils_ark import patch_idutils_ark
 
+
 try:
     __version__ = version("ccmm-invenio")
 except PackageNotFoundError:
