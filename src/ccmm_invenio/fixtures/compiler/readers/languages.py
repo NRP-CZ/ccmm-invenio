@@ -111,6 +111,13 @@ class LanguageReader(VocabularyReader):
             # the concept URI uses the uppercase code; add_concept's
             # notation is lowercased, matching the YAML round-trip
             concept_uri = self.add_concept(graph, languages, lang.alpha_3.upper(), source_uri=source_uri)
+            if lang.alpha_3 == "apc":
+                graph.add((
+                    concept_uri,
+                    SKOS.narrowMatch,
+                    EUROPA_LANGUAGE_NAMESPACE["AJP"],
+                ))
+
             graph.add((concept_uri, SKOS.prefLabel, Literal(lang.name, lang="en")))
             for tag, catalog in name_translations.items():
                 # gettext returns the msgid unchanged when there is no translation
@@ -154,7 +161,7 @@ class LanguageReader(VocabularyReader):
         return graph
 
 
-EXTRA_PRIMARY_LANGUAGES = frozenset({"und"})
+EXTRA_PRIMARY_LANGUAGES = frozenset({"und", "apc"})
 """Primary languages without an ISO 639-1 code: ``und`` (Undetermined) - the language of a
 text without one (``xml:lang=""`` in ccmm), stored in the multilingual fields that require a language."""
 
