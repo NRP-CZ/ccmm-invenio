@@ -39,6 +39,10 @@ props:alpha_2 a rdf:Property ;
     rdfs:label "ISO 639-1 code"@en ;
     rdfs:comment "Two-letter ISO 639-1 code of a language, when it has one."@en .
 
+props:classification_code a rdf:Property ;
+    rdfs:label "classification code"@en ;
+    rdfs:comment "Code of a subject in its classification scheme (e.g. the FORD code 10101 or the INSPIRE theme code EF)."@en .
+
 props:csl a rdf:Property ;
     rdfs:label "csl"@en ;
     rdfs:comment "Citation Style Language (CSL) type of a resource type."@en .
@@ -634,13 +638,11 @@ nma-relationtypes:obsoletes a skos:Concept ;
 nma-relationtypes:other a skos:Concept ;
     rdfs:seeAlso datacite-relationtype:Other.jsonld ;
     skos:definition "indicates that A is related to B and the relationship does not fit into an existing category"@en ;
-    skos:exactMatch ccmm-relationtype:Other,
-        datacite-relationtype:Other ;
+    skos:exactMatch datacite-relationtype:Other ;
     skos:example "<relatedIdentifier relatedIdentifierType=\"DOI\" relationType=\"Other\" relationTypeInformation=\"is output of\" resourceTypeGeneral=\"Project\">10.21384/p27z-6n52</relatedIdentifier>" ;
     skos:inScheme nma-relationtypes: ;
     skos:notation "other"^^nma-vocabularies:invenioid ;
-    skos:prefLabel "jiná role"@cs,
-        "other"@en ;
+    skos:prefLabel "Other"@en ;
     skos:scopeNote "If selected, supply a value for relationTypeInformation describing the nature of the relationship; applies to both relatedIdentifier and relatedItem."@en ;
     skos:topConceptOf nma-relationtypes: ;
     props:datacite "Other" .

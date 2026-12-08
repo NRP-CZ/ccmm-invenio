@@ -8,7 +8,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import override
 
-from rdflib import Graph
+from rdflib import Graph, URIRef
+from rdflib.namespace import SKOS
+
 
 from .base import PROP_OR_TAG_NAMESPACES, VocabularyReader, is_plain_literal, is_prop_or_tag_predicate
 
@@ -53,6 +55,8 @@ class OverlayReader(VocabularyReader):
         graph.parse(Path(self.uri), format="turtle")
 
         for subject, predicate, value in graph:
+            if predicate == SKOS.narrowMatch and isinstance(value, URIRef):
+                continue
             if not is_prop_or_tag_predicate(predicate):
                 raise ValueError(
                     f"{self.uri}: {predicate} is not a prop or tag predicate "

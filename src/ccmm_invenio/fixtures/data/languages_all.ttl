@@ -38,6 +38,10 @@ props:alpha_2 a rdf:Property ;
     rdfs:label "ISO 639-1 code"@en ;
     rdfs:comment "Two-letter ISO 639-1 code of a language, when it has one."@en .
 
+props:classification_code a rdf:Property ;
+    rdfs:label "classification code"@en ;
+    rdfs:comment "Code of a subject in its classification scheme (e.g. the FORD code 10101 or the INSPIRE theme code EF)."@en .
+
 props:csl a rdf:Property ;
     rdfs:label "csl"@en ;
     rdfs:comment "Citation Style Language (CSL) type of a resource type."@en .
@@ -3843,6 +3847,7 @@ nma-languages:APB a skos:Concept ;
 nma-languages:APC a skos:Concept ;
     skos:exactMatch europa-language:APC ;
     skos:inScheme nma-languages: ;
+    skos:narrowMatch europa-language:AJP ;
     skos:notation "apc"^^euvoc:ISO_639_3,
         "apc"^^euvoc:XML_LNG,
         "apc"^^nma-vocabularies:invenioid ;
