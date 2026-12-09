@@ -71,7 +71,7 @@ export const RelatedResourceFieldItem = ({
         ref={dropRef}
         className={
           hidden
-            ? "deposit-drag-listitem hidden rel-mt-1"
+            ? "deposit-drag-listitem drag-ghost rel-mt-1"
             : "deposit-drag-listitem rel-mt-1"
         }
       >
