@@ -3,6 +3,7 @@
 
 import { CCMMCommunityAndAccess } from "./CCMMCommunityAndAccess";
 import { RDMFiles } from "@js/oarepo_rdm/form/sections";
+import { CCMMDataManagementPlan } from "./CCMMDataManagementPlan";
 import { CCMMGeneralInformation } from "./CCMMGeneralInformation";
 import { CCMMFunding } from "./CCMMFunding";
 import { CCMMAlternativeIdentifiers } from "./CCMMAlternativeIdentifiers";
@@ -11,6 +12,7 @@ import { CCMMLocations } from "./CCMMLocations";
 
 export const CCMMSections = [
   CCMMCommunityAndAccess,
+  CCMMDataManagementPlan,
   RDMFiles,
   CCMMGeneralInformation,
   CCMMFunding,
