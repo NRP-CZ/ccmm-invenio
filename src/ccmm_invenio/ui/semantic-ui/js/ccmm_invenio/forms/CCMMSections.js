@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { CCMMCommunityAndAccess } from "./CCMMCommunityAndAccess";
+import { CCMMDataManagementPlan } from "./CCMMDataManagementPlan";
 import { CCMMFiles } from "./CCMMFiles";
 import { CCMMGeneralInformation } from "./CCMMGeneralInformation";
 import { CCMMFunding } from "./CCMMFunding";
@@ -11,6 +12,7 @@ import { CCMMLocations } from "./CCMMLocations";
 
 export const CCMMSections = [
   CCMMCommunityAndAccess,
+  CCMMDataManagementPlan,
   CCMMFiles,
   CCMMGeneralInformation,
   CCMMFunding,
