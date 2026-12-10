@@ -5,7 +5,6 @@ import React, { useEffect, useRef } from "react";
 import { buildUID } from "react-searchkit";
 import Overridable from "react-overridable";
 import { useSelector } from "react-redux";
-import { Container, Image } from "semantic-ui-react";
 import { i18next } from "@translations/ccmm_invenio";
 import { CommunityHeader, AccessRightField } from "@js/invenio_rdm_records";
 import { computeSectionCompletion, isFilled } from "@js/oarepo_ui/forms";
