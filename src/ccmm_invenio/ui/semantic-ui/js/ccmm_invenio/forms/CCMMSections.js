@@ -13,8 +13,8 @@ import { CCMMLocations } from "./CCMMLocations";
 
 export const CCMMSections = [
   CCMMCommunity,
-  CCMMAccess,
   CCMMDataManagementPlan,
+  CCMMAccess,
   CCMMFiles,
   CCMMGeneralInformation,
   CCMMFunding,
