@@ -428,3 +428,12 @@ msgstr ""
 #, python-format
 msgid "Publication date format did not pass validation; format: %(date)s."
 msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Community"
+msgstr ""
+
+msgid "Data management plan"
+msgstr ""
