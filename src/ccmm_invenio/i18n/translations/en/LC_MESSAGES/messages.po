@@ -312,3 +312,12 @@ msgstr ""
 
 msgid "Must be a valid number between -180 and 180."
 msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Community"
+msgstr ""
+
+msgid "Data management plan"
+msgstr ""
