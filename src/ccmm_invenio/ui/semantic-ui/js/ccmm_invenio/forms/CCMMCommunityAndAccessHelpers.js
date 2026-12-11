@@ -94,7 +94,11 @@ ReversedTabMenu.propTypes = {
   myCommunitiesEnabled: PropTypes.bool.isRequired,
 };
 
+const DeletedTabMenu = () => null;
+
+DeletedTabMenu.propTypes = {};
+
 export const communitySelectionOverrides = {
   "InvenioRdmRecords.CommunityHeader.CommunitySelectionSearch.TabMenu.Container":
-    ReversedTabMenu,
+    DeletedTabMenu,
 };
