@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 CESNET z.s.p.o.
 // SPDX-License-Identifier: MIT
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { buildUID } from "react-searchkit";
 import _get from "lodash/get";
 import Overridable from "react-overridable";
@@ -31,9 +31,18 @@ export const CCMMCommunity = {
   lockTabChange: (_formik, reduxState) => !isCommunityDecided(reduxState),
   readOnly: ({ reduxState }) => isCommunityDecided(reduxState),
   component: (tabConfig) => {
-    const { formConfig, readOnly } = tabConfig;
+    const { formConfig, readOnly, next } = tabConfig;
     const { overridableIdPrefix } = formConfig;
     const community = useSelector(getSelectedCommunity);
+
+    // Only if no community was selected, then automatically advance to next tab.
+    const previousCommunity = useRef(community);
+    useEffect(() => {
+      if (community === null && previousCommunity.current !== null) {
+        next();
+      }
+      previousCommunity.current = community;
+    }, [community, next]);
 
     return (
       <Overridable
