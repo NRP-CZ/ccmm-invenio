@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
+    "oarepo[rdm]>=14.0.0,<15.0.0",
     "oarepo-model>=7.0.0,<8.0.0",
     # 9.1.1: RDMSubject is a subjects vocabulary (the subjects relation; before, only {"id"} was stored)
     "oarepo-rdm>=10.0.0,<11.0.0",
@@ -45,12 +45,8 @@ compile-vocabularies = [
     "tqdm",
 ]
 
-oarepo14= [
-    "oarepo>=14.0.0,<15.0.0",
-]
-
 tests = [
-    "pytest-invenio>=4.0.0,<5.0.0",
+    "oarepo[tests]>=14.0.0,<15.0.0",
 ]
 
 [project.entry-points."invenio_config.module"]
