@@ -11,7 +11,6 @@ from typing import override
 from rdflib import Graph, URIRef
 from rdflib.namespace import SKOS
 
-
 from .base import PROP_OR_TAG_NAMESPACES, VocabularyReader, is_plain_literal, is_prop_or_tag_predicate
 
 OVERLAY_PREDICATES = PROP_OR_TAG_NAMESPACES
