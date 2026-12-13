@@ -83,6 +83,23 @@
   - identifier: http://publications.europa.eu/resource/authority/language/AMH
     scheme: http://publications.europa.eu/resource/authority/language/
     relation: exactMatch
+- id: apc
+  title:
+    en: Levantine Arabic
+  tags:
+  - individual
+  - living
+  props:
+    ISO_639_3: apc
+    XML_LNG: apc
+    xml_lang: apc
+  mappings:
+  - identifier: http://publications.europa.eu/resource/authority/language/AJP
+    scheme: http://publications.europa.eu/resource/authority/language/
+    relation: narrowMatch
+  - identifier: http://publications.europa.eu/resource/authority/language/APC
+    scheme: http://publications.europa.eu/resource/authority/language/
+    relation: exactMatch
 - id: ara
   title:
     cs: arabština
