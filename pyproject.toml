@@ -47,7 +47,6 @@ compile-vocabularies = [
 
 tests = [
     "oarepo[tests]>=15.0.0b10.dev0,<16",
-    "pytest-invenio>=4.0.0,<5.0.0",
 ]
 
 [project.entry-points."invenio_config.module"]
