@@ -13,6 +13,9 @@
 @prefix roles: <https://nma.eosc.cz/vocabularies/roles/> .
 @prefix props: <https://nma.eosc.cz/vocabularies/vocabularies/invenioprops> .
 
+roles:publisher            props:datacite "Other" .
+roles:contributor          props:datacite "Other" .
+roles:creator              props:datacite "Other" .
 roles:contactperson        props:openaire "ContactPerson" .
 roles:datacollector        props:openaire "DataCollector" .
 roles:datacurator          props:openaire "DataCurator" .
