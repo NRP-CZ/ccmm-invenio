@@ -1,12 +1,7 @@
 extends:
-  - "@inveniosoftware/eslint-config-invenio/configs/react18.yaml"
-  - "@inveniosoftware/eslint-config-invenio/prettier"
-
-rules:
-  react/require-default-props: "off"
+- '@inveniosoftware/eslint-config-invenio/configs/react18.yaml'
+- '@inveniosoftware/eslint-config-invenio/prettier'
 
 settings:
   react:
     version: "18"
-
-parser: "@babel/eslint-parser"
