@@ -24,18 +24,13 @@ export const CCMMDataManagementPlan = {
   component: (tabConfig) => {
     const { formConfig } = tabConfig;
     const { overridableIdPrefix } = formConfig;
-    const {
-      vocabularies: {
-        identifiers: { scheme },
-      },
-    } = formConfig.config;
 
     return (
       <Overridable
         id={buildUID(overridableIdPrefix, "data-management-plan")}
         {...tabConfig}
       >
-        {/* TODO: make a component */}
+        {/* TODO: make a component using new oarepo data management plan component */}
         <h1>Data management plan</h1>
       </Overridable>
     );

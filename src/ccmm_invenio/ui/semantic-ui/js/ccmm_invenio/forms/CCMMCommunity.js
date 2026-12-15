@@ -14,6 +14,7 @@ import {
   communitySelectionOverrides,
 } from "./CCMMCommunityAndAccessHelpers";
 
+// Retrieve selected community from the redux state.
 const getSelectedCommunity = (reduxState) =>
   _get(reduxState, "deposit.editorState.selectedCommunity");
 
@@ -24,42 +25,44 @@ const hasCommunity = (reduxState) => isFilled(getSelectedCommunity(reduxState));
 const isCommunityDecided = (reduxState) =>
   getSelectedCommunity(reduxState) !== undefined;
 
+function CCMMCommunityComponent(tabConfig) {
+  const { formConfig, readOnly, next } = tabConfig;
+  const { overridableIdPrefix } = formConfig;
+  const community = useSelector(getSelectedCommunity);
+
+  // Only if no community was selected, then automatically advance to next tab.
+  const previousCommunity = useRef(community);
+  useEffect(() => {
+    if (community === null && previousCommunity.current !== null) {
+      next();
+    }
+    previousCommunity.current = community;
+  }, [community, next]);
+
+  return (
+    <Overridable
+      id={buildUID(overridableIdPrefix, "Communities")}
+      {...tabConfig}
+    >
+      <CommunityHeader
+        community={community}
+        imagePlaceholderLink={"/static/images/square-placeholder.png"}
+        record={tabConfig.initialRecord}
+        readOnly={readOnly}
+        apiConfigs={swappedApiConfigs}
+        overriddenComponents={communitySelectionOverrides}
+      />
+    </Overridable>
+  );
+}
+
 export const CCMMCommunity = {
   key: "community",
   label: i18next.t("Community"),
   saveOnTabChange: true,
   lockTabChange: (_formik, reduxState) => !isCommunityDecided(reduxState),
   readOnly: ({ reduxState }) => isCommunityDecided(reduxState),
-  component: (tabConfig) => {
-    const { formConfig, readOnly, next } = tabConfig;
-    const { overridableIdPrefix } = formConfig;
-    const community = useSelector(getSelectedCommunity);
-
-    // Only if no community was selected, then automatically advance to next tab.
-    const previousCommunity = useRef(community);
-    useEffect(() => {
-      if (community === null && previousCommunity.current !== null) {
-        next();
-      }
-      previousCommunity.current = community;
-    }, [community, next]);
-
-    return (
-      <Overridable
-        id={buildUID(overridableIdPrefix, "Communities")}
-        {...tabConfig}
-      >
-        <CommunityHeader
-          community={community}
-          imagePlaceholderLink={"/static/images/square-placeholder.png"}
-          record={tabConfig.initialRecord}
-          readOnly={readOnly}
-          apiConfigs={swappedApiConfigs}
-          overriddenComponents={communitySelectionOverrides}
-        />
-      </Overridable>
-    );
-  },
+  component: CCMMCommunityComponent,
   sectionCompletion: ({ formikValues, reduxState, includesPaths }) => {
     const formikCompletion = computeSectionCompletion({
       formikValues,
