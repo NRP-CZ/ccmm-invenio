@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 CESNET z.s.p.o.
 // SPDX-License-Identifier: MIT
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { buildUID } from "react-searchkit";
 import _get from "lodash/get";
 import Overridable from "react-overridable";
@@ -46,7 +46,7 @@ function CCMMCommunityComponent(tabConfig) {
     >
       <CommunityHeader
         community={community}
-        imagePlaceholderLink={"/static/images/square-placeholder.png"}
+        imagePlaceholderLink="/static/images/square-placeholder.png"
         record={tabConfig.initialRecord}
         readOnly={readOnly}
         apiConfigs={swappedApiConfigs}
