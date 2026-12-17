@@ -46,7 +46,6 @@ function CCMMCommunityComponent(tabConfig) {
     >
       <CommunityHeader
         community={community}
-        imagePlaceholderLink="/static/images/square-placeholder.png"
         record={tabConfig.initialRecord}
         readOnly={readOnly}
         apiConfigs={swappedApiConfigs}
