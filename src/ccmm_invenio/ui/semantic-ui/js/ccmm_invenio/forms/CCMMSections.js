@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { CCMMCommunityAndAccess } from "./CCMMCommunityAndAccess";
-import { CCMMFiles } from "./CCMMFiles";
+import { RDMFiles } from "@js/oarepo_rdm/form/sections";
 import { CCMMGeneralInformation } from "./CCMMGeneralInformation";
 import { CCMMFunding } from "./CCMMFunding";
 import { CCMMAlternativeIdentifiers } from "./CCMMAlternativeIdentifiers";
@@ -11,7 +11,7 @@ import { CCMMLocations } from "./CCMMLocations";
 
 export const CCMMSections = [
   CCMMCommunityAndAccess,
-  CCMMFiles,
+  RDMFiles,
   CCMMGeneralInformation,
   CCMMFunding,
   CCMMAlternativeIdentifiers,

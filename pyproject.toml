@@ -13,7 +13,8 @@ dependencies = [
     "oarepo>=15.0.0b10.dev0,<16",
     "oarepo-model>=8.0.0a1,<9.0.0",
     # 9.1.1: RDMSubject is a subjects vocabulary (the subjects relation; before, only {"id"} was stored)
-    "oarepo-rdm>=11.0.0a1,<12.0.0",
+    # 11.0.0a2: RDMFiles (the files section) with the upload lock, completion and file modification notice
+    "oarepo-rdm>=11.0.0a2,<12.0.0",
     # imported directly; 7.5.0: InternalRelation, which oarepo-model 6 imports but declares only >=7.0.0
     "oarepo-runtime>=9.0.0a1,<10.0.0",
     "langdetect>=1.0.9",
