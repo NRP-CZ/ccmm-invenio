@@ -7,7 +7,7 @@ import _get from "lodash/get";
 import Overridable from "react-overridable";
 import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
-import { CommunityHeader } from "@js/oarepo_communities/components";
+import { CommunitySelectionField } from "@js/oarepo_communities/components";
 import { computeSectionCompletion, isFilled } from "@js/oarepo_ui/forms";
 import {
   swappedApiConfigs,
@@ -44,7 +44,7 @@ function CCMMCommunityComponent(tabConfig) {
       id={buildUID(overridableIdPrefix, "Communities")}
       {...tabConfig}
     >
-      <CommunityHeader
+      <CommunitySelectionField
         community={community}
         record={tabConfig.initialRecord}
         readOnly={readOnly}
