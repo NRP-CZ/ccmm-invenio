@@ -42,7 +42,6 @@ function CCMMCommunityComponent(tabConfig) {
       {...tabConfig}
     >
       <CommunitySelectionField
-        community={community}
         record={tabConfig.initialRecord}
         readOnly={readOnly}
         overriddenComponents={communitySelectionOverrides}
