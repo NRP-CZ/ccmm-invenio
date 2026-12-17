@@ -178,12 +178,6 @@ msgid ""
 "DOI."
 msgstr ""
 
-msgid "Search in my communities"
-msgstr ""
-
-msgid "Search in all communities"
-msgstr ""
-
 msgid "My communities"
 msgstr ""
 

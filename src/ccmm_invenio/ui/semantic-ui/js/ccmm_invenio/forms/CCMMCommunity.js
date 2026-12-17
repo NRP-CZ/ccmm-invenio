@@ -9,10 +9,7 @@ import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
 import { CommunitySelectionField } from "@js/oarepo_communities/components";
 import { computeSectionCompletion, isFilled } from "@js/oarepo_ui/forms";
-import {
-  swappedApiConfigs,
-  communitySelectionOverrides,
-} from "./CCMMCommunityAndAccessHelpers";
+import { communitySelectionOverrides } from "./CCMMCommunityAndAccessHelpers";
 
 // Retrieve selected community from the redux state.
 const getSelectedCommunity = (reduxState) =>
@@ -48,7 +45,6 @@ function CCMMCommunityComponent(tabConfig) {
         community={community}
         record={tabConfig.initialRecord}
         readOnly={readOnly}
-        apiConfigs={swappedApiConfigs}
         overriddenComponents={communitySelectionOverrides}
       />
     </Overridable>

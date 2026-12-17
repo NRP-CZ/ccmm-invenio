@@ -13,34 +13,6 @@ const apiConfigShape = PropTypes.shape({
   toggleText: PropTypes.string,
 });
 
-// allCommunities slot is the initial active tab in upstream CommunitySelectionSearch,
-// so the my-communities config goes there to make "My communities" the default tab
-// without overriding the parent's initial state.
-export const swappedApiConfigs = {
-  allCommunities: {
-    initialQueryState: { size: 5, page: 1, sortBy: "bestmatch" },
-    searchApi: {
-      axios: {
-        url: "/api/user/communities",
-        headers: { Accept: "application/vnd.inveniordm.v1+json" },
-      },
-    },
-    appId: "CCMM.CommunitySelectionSearch.MyCommunities",
-    toggleText: i18next.t("Search in my communities"),
-  },
-  myCommunities: {
-    initialQueryState: { size: 5, page: 1, sortBy: "bestmatch" },
-    searchApi: {
-      axios: {
-        url: "/api/communities",
-        headers: { Accept: "application/vnd.inveniordm.v1+json" },
-      },
-    },
-    appId: "CCMM.CommunitySelectionSearch.AllCommunities",
-    toggleText: i18next.t("Search in all communities"),
-  },
-};
-
 const ReversedTabMenu = ({
   allCommunities,
   myCommunities,
