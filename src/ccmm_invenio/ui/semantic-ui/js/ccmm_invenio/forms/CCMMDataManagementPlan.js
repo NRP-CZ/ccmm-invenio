@@ -29,5 +29,5 @@ export const CCMMDataManagementPlan = {
     );
   },
 
-  includesPaths: ["metadata.locations"],
+  includesPaths: [],
 };
