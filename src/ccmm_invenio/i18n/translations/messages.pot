@@ -148,10 +148,13 @@ msgstr ""
 msgid "Alternative identifiers"
 msgstr ""
 
-msgid "Community and Access"
+msgid "Access"
 msgstr ""
 
 msgid "Visibility"
+msgstr ""
+
+msgid "Community"
 msgstr ""
 
 msgid "Search in my communities"
@@ -164,6 +167,12 @@ msgid "My communities"
 msgstr ""
 
 msgid "All"
+msgstr ""
+
+msgid "Data management plan"
+msgstr ""
+
+msgid "Upload files"
 msgstr ""
 
 msgid "Funding"
