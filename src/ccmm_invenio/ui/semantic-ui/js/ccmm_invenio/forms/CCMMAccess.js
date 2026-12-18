@@ -4,6 +4,7 @@
 import { buildUID } from "react-searchkit";
 import Overridable from "react-overridable";
 import { i18next } from "@translations/ccmm_invenio";
+import { computeSectionCompletion } from "@js/oarepo_ui/forms";
 import { AccessRightField } from "@js/invenio_rdm_records";
 
 export const CCMMAccess = {
@@ -35,7 +36,11 @@ export const CCMMAccess = {
     );
   },
   includesPaths: ["access"],
-  sectionCompletion: () => {
-    return null;
+  sectionCompletion: ({ formikValues, reduxState, includesPaths }) => {
+    return computeSectionCompletion({
+      formikValues,
+      reduxState,
+      includesPaths,
+    });
   },
 };
