@@ -8,11 +8,7 @@ import Overridable from "react-overridable";
 import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
 import { CommunitySelectionField } from "@js/oarepo_communities/components";
-import { computeSectionCompletion, isFilled } from "@js/oarepo_ui/forms";
 import { getSelectedCommunity } from "./Community/utils";
-
-// Community is selected.
-const hasCommunity = (reduxState) => isFilled(getSelectedCommunity(reduxState));
 
 // If community is `undefined`, it is not decided yet, but `null` means user deliberately chose no community.
 const isCommunityDecided = (reduxState) =>
