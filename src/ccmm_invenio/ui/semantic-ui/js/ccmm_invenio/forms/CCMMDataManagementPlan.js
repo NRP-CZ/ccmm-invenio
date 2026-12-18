@@ -4,7 +4,7 @@
 import Overridable from "react-overridable";
 import { buildUID } from "react-searchkit";
 import { i18next } from "@translations/ccmm_invenio";
-import { has_data_management_plan } from "./CCMMDataManagementPlan/utils";
+import { has_data_management_plan } from "./DataManagementPlan/utils";
 import _get from "lodash/get";
 
 export const CCMMDataManagementPlan = {
