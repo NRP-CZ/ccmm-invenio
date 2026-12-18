@@ -9,10 +9,7 @@ import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
 import { CommunitySelectionField } from "@js/oarepo_communities/components";
 import { computeSectionCompletion, isFilled } from "@js/oarepo_ui/forms";
-
-// Retrieve selected community from the redux state.
-const getSelectedCommunity = (reduxState) =>
-  _get(reduxState, "deposit.editorState.selectedCommunity");
+import { getSelectedCommunity } from "./Community/utils";
 
 // Community is selected.
 const hasCommunity = (reduxState) => isFilled(getSelectedCommunity(reduxState));

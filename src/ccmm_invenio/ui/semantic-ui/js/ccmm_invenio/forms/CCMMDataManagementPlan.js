@@ -5,13 +5,13 @@ import Overridable from "react-overridable";
 import { buildUID } from "react-searchkit";
 import { i18next } from "@translations/ccmm_invenio";
 import { has_data_management_plan } from "./DataManagementPlan/utils";
-import _get from "lodash/get";
+import { getSelectedCommunity } from "./Community/utils";
 
 export const CCMMDataManagementPlan = {
   key: "data-management-plan",
   label: i18next.t("Data management plan"),
   hidden: ({ formikValues, reduxState, record, initialRecord }) => {
-    const community = _get(reduxState, "deposit.editorState.selectedCommunity");
+    const community = getSelectedCommunity(reduxState);
     return !has_data_management_plan(community);
   },
   component: (tabConfig) => {
