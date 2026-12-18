@@ -33,7 +33,7 @@ export const CCMMDataManagementPlan = {
         {...tabConfig}
       >
         {/* TODO: make a component using new oarepo data management plan component */}
-        <h1>Data management plan</h1>
+        <h2>{i18next.t("Data management plan")}</h2>
       </Overridable>
     );
   },

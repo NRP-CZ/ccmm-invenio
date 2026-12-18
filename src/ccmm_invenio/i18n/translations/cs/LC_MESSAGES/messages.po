@@ -458,5 +458,4 @@ msgid "Community"
 msgstr "Komunita"
 
 msgid "Data management plan"
-msgstr "Plán správy dat"
-
+msgstr "Data management plán"
