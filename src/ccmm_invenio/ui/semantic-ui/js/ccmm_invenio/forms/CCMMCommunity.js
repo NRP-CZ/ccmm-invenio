@@ -53,16 +53,7 @@ export const CCMMCommunity = {
   readOnly: ({ reduxState }) => isCommunityDecided(reduxState),
   component: CCMMCommunityComponent,
   sectionCompletion: ({ formikValues, reduxState, includesPaths }) => {
-    const formikCompletion = computeSectionCompletion({
-      formikValues,
-      reduxState,
-      includesPaths,
-    });
-    const communityCompletion = hasCommunity(reduxState) ? 1 : 0;
-    return (
-      (formikCompletion * includesPaths.length + communityCompletion) /
-      (includesPaths.length + 1)
-    );
+    return isCommunityDecided(reduxState) ? 1 : 0;
   },
-  includesPaths: ["access"],
+  includesPaths: [],
 };
