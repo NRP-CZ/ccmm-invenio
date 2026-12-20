@@ -8,11 +8,7 @@ import Overridable from "react-overridable";
 import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
 import { CommunitySelectionField } from "@js/oarepo_communities/components";
-import { getSelectedCommunity } from "./Community/utils";
-
-// If community is `undefined`, it is not decided yet, but `null` means user deliberately chose no community.
-const isCommunityDecided = (reduxState) =>
-  getSelectedCommunity(reduxState) !== undefined;
+import { isCommunityDecided, getSelectedCommunity } from "./Community/utils";
 
 function CCMMCommunityComponent(tabConfig) {
   const { formConfig, readOnly, next } = tabConfig;
