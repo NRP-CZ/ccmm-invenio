@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 CESNET z.s.p.o.
 // SPDX-License-Identifier: MIT
 
+import React from "react";
 import Overridable from "react-overridable";
 import { buildUID } from "react-searchkit";
 import { i18next } from "@translations/ccmm_invenio";
-import { has_data_management_plan } from "./DataManagementPlan/utils";
+import { hasDataManagementPlan } from "./DataManagementPlan/utils";
 import { getSelectedCommunity } from "./Community/utils";
 
 export const CCMMDataManagementPlan = {
@@ -12,7 +13,7 @@ export const CCMMDataManagementPlan = {
   label: i18next.t("Data management plan"),
   hidden: ({ formikValues, reduxState, record, initialRecord }) => {
     const community = getSelectedCommunity(reduxState);
-    return !has_data_management_plan(community);
+    return !hasDataManagementPlan(community);
   },
   component: (tabConfig) => {
     const { formConfig } = tabConfig;

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // TODO: check for real data management plan, this is now mocked version
-export function has_data_management_plan(community) {
+export function hasDataManagementPlan(community) {
   if (
     community &&
     community.metadata &&

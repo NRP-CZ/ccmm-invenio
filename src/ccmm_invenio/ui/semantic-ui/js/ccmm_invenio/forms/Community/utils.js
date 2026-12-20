@@ -11,7 +11,7 @@ export function shouldShowCommunitySelectionButton(reduxState) {
   return _get(
     reduxState,
     "deposit.editorState.ui.showCommunitySelectionButton",
-    true,
+    true
   );
 }
 

@@ -1,9 +1,8 @@
 // SPDX-FileCopyrightText: 2026 CESNET z.s.p.o.
 // SPDX-License-Identifier: MIT
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { buildUID } from "react-searchkit";
-import _get from "lodash/get";
 import Overridable from "react-overridable";
 import { useSelector } from "react-redux";
 import { i18next } from "@translations/ccmm_invenio";
@@ -11,7 +10,7 @@ import { CommunitySelectionField } from "@js/oarepo_communities/components";
 import { isCommunityDecided, getSelectedCommunity } from "./Community/utils";
 
 function CCMMCommunityComponent(tabConfig) {
-  const { formConfig, readOnly, next } = tabConfig;
+  const { formConfig, readOnly, next, initialRecord } = tabConfig;
   const { overridableIdPrefix } = formConfig;
   const community = useSelector(getSelectedCommunity);
 
@@ -29,10 +28,7 @@ function CCMMCommunityComponent(tabConfig) {
       id={buildUID(overridableIdPrefix, "Communities")}
       {...tabConfig}
     >
-      <CommunitySelectionField
-        record={tabConfig.initialRecord}
-        readOnly={readOnly}
-      />
+      <CommunitySelectionField record={initialRecord} readOnly={readOnly} />
     </Overridable>
   );
 }
