@@ -34,6 +34,12 @@ def test_rdm_exports_registered(app):
     assert "ccmm-xml" in codes
 
 
+def test_oai_formats_have_a_schema():
+    oai_exports = [export for export in ccmm_dataset.exports if export.oai_metadata_prefix]
+    assert "ccmm-xml" in {export.code for export in oai_exports}
+    assert [export.code for export in oai_exports if not export.oai_schema] == []
+
+
 def publish_sample(client, headers) -> str:  # noqa: F811 - fixtures
     """Import the ccmm sample as a metadata-only record and publish it."""
     record = client.post("/ccmm-dataset", headers=headers, data=SAMPLE.read_bytes()).get_json()
