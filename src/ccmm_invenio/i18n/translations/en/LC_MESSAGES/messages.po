@@ -178,12 +178,6 @@ msgid ""
 "DOI."
 msgstr ""
 
-msgid "Search in my communities"
-msgstr ""
-
-msgid "Search in all communities"
-msgstr ""
-
 msgid "My communities"
 msgstr ""
 
@@ -427,4 +421,13 @@ msgstr ""
 #: /home/work/code/ccmm-invenio/src/ccmm_invenio/related_resources/handle.py:133
 #, python-format
 msgid "Publication date format did not pass validation; format: %(date)s."
+msgstr ""
+
+msgid "Access"
+msgstr ""
+
+msgid "Community"
+msgstr ""
+
+msgid "Data management plan"
 msgstr ""
