@@ -10,7 +10,7 @@ import { CommunitySelectionField } from "@js/oarepo_communities/components";
 import { isCommunityDecided, getSelectedCommunity } from "./Community/utils";
 
 function CCMMCommunityComponent(tabConfig) {
-  const { formConfig, readOnly, next, initialRecord } = tabConfig;
+  const { formConfig, next, initialRecord } = tabConfig;
   const { overridableIdPrefix } = formConfig;
   const community = useSelector(getSelectedCommunity);
 
@@ -28,7 +28,7 @@ function CCMMCommunityComponent(tabConfig) {
       id={buildUID(overridableIdPrefix, "Communities")}
       {...tabConfig}
     >
-      <CommunitySelectionField record={initialRecord} readOnly={readOnly} />
+      <CommunitySelectionField record={initialRecord} />
     </Overridable>
   );
 }
