@@ -253,6 +253,28 @@ def test_datacite_repeated_identifiers_are_dropped(app):
     assert mapping.problems == []
 
 
+def test_datacite_repeated_sizes_and_formats_are_dropped(app):
+    """Dataverse lists the size and format of every file, so the same values repeat."""
+    mapping = DataCiteMapping(
+        {"sizes": ["10", "20", "10"], "formats": ["text/plain", "application/pdf", "text/plain", "text/plain"]}
+    )
+
+    mapping.resolve_sizes()
+    mapping.resolve_formats()
+
+    assert mapping.processed_metadata == {"sizes": ["10", "20"], "formats": ["text/plain", "application/pdf"]}
+
+
+def test_datacite_plain_string_sizes_and_formats_are_not_split(app):
+    """The record schema rejects them later."""
+    mapping = DataCiteMapping({"sizes": "10 MB", "formats": "text/plain"})
+
+    mapping.resolve_sizes()
+    mapping.resolve_formats()
+
+    assert mapping.processed_metadata == {"sizes": "10 MB", "formats": "text/plain"}
+
+
 def test_datacite_rights(app, monkeypatch):
     """A license from the vocabulary if possible, else free text; access statements are not licenses."""
     monkeypatch.setattr(datacite_module, "vocabulary_entry_exists", lambda _type, code: code == "cc-by-4.0")
