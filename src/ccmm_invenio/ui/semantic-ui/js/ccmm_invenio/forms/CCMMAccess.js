@@ -11,6 +11,9 @@ import { AccessRightField } from "@js/invenio_rdm_records";
 export const CCMMAccess = {
   key: "access",
   label: i18next.t("Access"),
+  hidden: ({ formikValues, reduxState, record, initialRecord }) => {
+    return !reduxState.deposit.permissions?.can_manage_record_access;
+  },
   saveOnTabChange: true,
   component: (tabConfig) => {
     const { formConfig, record } = tabConfig;
