@@ -17,7 +17,7 @@ def test_rdm_exports_registered(app):
     assert {
         "json",
         "ui_json",
-        "jsonld",
+        "json-ld",
         "csv-full",
         "csv-simple",
         "csl",
@@ -28,7 +28,7 @@ def test_rdm_exports_registered(app):
         "bibliography",
         "bibtex",
         "marcxml",
-        "dcat",
+        "dcat-ap",
     } <= codes
     # ... plus ccmm-xml
     assert "ccmm-xml" in codes
