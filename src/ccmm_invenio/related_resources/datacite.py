@@ -525,17 +525,17 @@ class DataCiteMapping(ResolverMapping):
 
     @handle_errors()
     def resolve_sizes(self) -> None:
-        """Copy the ``sizes`` field from the DataCite metadata when present."""
+        """Copy the unique ``sizes`` from the DataCite metadata when present."""
         val = self.metadata.get("sizes", None)
         if val:
-            self.processed_metadata["sizes"] = val
+            self.processed_metadata["sizes"] = list(dict.fromkeys(val)) if isinstance(val, list) else val
 
     @handle_errors()
     def resolve_formats(self) -> None:
-        """Copy the ``formats`` field from the DataCite metadata when present."""
+        """Copy the unique ``formats`` from the DataCite metadata when present."""
         val = self.metadata.get("formats", None)
         if val:
-            self.processed_metadata["formats"] = val
+            self.processed_metadata["formats"] = list(dict.fromkeys(val)) if isinstance(val, list) else val
 
     @handle_errors()
     def resolve_version(self) -> None:
