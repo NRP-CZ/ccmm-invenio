@@ -100,6 +100,7 @@ class CCMMExportPreset(Preset):
             extension=".xml",
             serializer=CCMMXMLSerializer(),
             oai_metadata_prefix="ccmm",
+            oai_schema="https://model.ccmm.cz/research-data/1.1.0/dataset/schema.xsd",
             oai_namespace="https://schema.ccmm.cz/research-data/1.1",
         )
 
